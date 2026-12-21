@@ -1,0 +1,39 @@
+name: Something does not work
+description: Tell us what went wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Before you paste anything, remove your bot token, API keys
+        and Telegram IDs from it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options:
+        - Linux
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Windows
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The Claude Code version that /status shows, and the output of `docker --version`.
+  - type: textarea
+    id: log
+    attributes:
+      label: The bot's log
+      description: The last lines of `./setup.sh logs` (on Windows, `.\setup.ps1 logs`).
+      render: text
