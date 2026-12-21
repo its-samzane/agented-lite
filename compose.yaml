@@ -1,0 +1,30 @@
+# agented-lite: Claude Code from your Telegram.
+# The settings are in .env; run the setup script to write it.
+name: agented-lite
+
+services:
+  bot:
+    build:
+      context: .
+      args:
+        AGENT_UID: ${AGENT_UID:-1000}
+        AGENT_GID: ${AGENT_GID:-1000}
+        CLAUDE_CODE_VERSION: ${CLAUDE_CODE_VERSION:-latest}
+    image: agented-lite:local
+    env_file: .env
+    restart: unless-stopped
+    # time to tell running tasks that the bot is restarting
+    stop_grace_period: 30s
+    volumes:
+      # Claude Code's sign-in, settings and conversations, and the bot's state
+      - home:/home/agent
+      # the folder Claude works in, on your computer
+      - ${WORKSPACE_FOLDER:-./workspace}:/home/agent/workspace
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  home:
